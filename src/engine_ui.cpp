@@ -561,23 +561,34 @@ void GameEngine::render_tips() {
     float vw = (float)renderer_.virtual_w();
     float vh = (float)renderer_.virtual_h();
     renderer_.draw_rect(0, 0, vw, vh, {0.04f, 0.05f, 0.09f, 0.95f});
-    renderer_.draw_text("TIPS  (Select to read, B to return)", 24.f, 16.f, vw - 48.f, 16, {1, 0.9f, 0.72f, 1});
 
-    const auto& tips = assets_.chapter_meta().tips;
+    const auto& all_tips = assets_.chapter_meta().tips;
+    auto vis = visible_tip_indices();
+    std::string hdr = (tips_mode_ == 0)
+        ? ("NEW TIPS  (" + std::to_string(vis.size()) + " unlocked — Select to read, B to return)")
+        : ("TIPS  (Unlocked: " + std::to_string(vis.size()) + " / " + std::to_string(all_tips.size()) + " — Select to read, B to return)");
+    renderer_.draw_text(hdr, 24.f, 16.f, vw - 48.f, 15, {1, 0.9f, 0.72f, 1});
+
     int max_show = 10;
+    if (!vis.empty()) ui_sel_ = std::clamp(ui_sel_, 0, (int)vis.size() - 1);
+    else ui_sel_ = 0;
     int offset = std::max(0, ui_sel_ - max_show + 1);
-    for (int i = offset; i < std::min((int)tips.size(), offset + max_show); i++) {
+    for (int i = offset; i < std::min((int)vis.size(), offset + max_show); i++) {
         int row = i - offset;
+        int tidx = vis[(size_t)i];
         UIRect r{24.f, 48.f + row * 36.f, vw - 48.f, 32.f};
         bool sel = (ui_sel_ == i);
         renderer_.draw_rect(r.x, r.y, r.w, r.h, sel ? Color{0.58f, 0.16f, 0.18f, 0.95f} : Color{0.10f, 0.12f, 0.18f, 0.9f});
-        std::string nm = use_english_ ? tips[(size_t)i].title_en : tips[(size_t)i].title_jp;
-        if (nm.empty()) nm = tips[(size_t)i].script;
-        renderer_.draw_text(std::to_string(i + 1) + ". " + nm, r.x + 12.f, r.y + 8.f, r.w - 24.f, 13, {1, 1, 1, 1});
+        std::string nm = use_english_ ? all_tips[(size_t)tidx].title_en : all_tips[(size_t)tidx].title_jp;
+        if (nm.empty()) nm = all_tips[(size_t)tidx].script;
+        renderer_.draw_text(std::to_string(tidx + 1) + ". " + nm, r.x + 12.f, r.y + 8.f, r.w - 24.f, 13, {1, 1, 1, 1});
         hit_items_.push_back(HitItem{r, i});
     }
-    if (tips.empty()) {
-        renderer_.draw_text("No TIPS available in this chapter.", 24.f, 80.f, vw - 48.f, 15, {0.8f, 0.8f, 0.85f, 1});
+    if (vis.empty()) {
+        std::string empty_msg = (tips_mode_ == 0)
+            ? "No new TIPS unlocked in this chapter."
+            : "No TIPS unlocked yet. Progress through the story to unlock TIPS.";
+        renderer_.draw_text(empty_msg, 24.f, 80.f, vw - 48.f, 15, {0.8f, 0.8f, 0.85f, 1});
     }
 
     UIRect br{24.f, vh - 42.f, 120.f, 28.f};
@@ -591,13 +602,23 @@ void GameEngine::render_chapter_screen() {
     float vh = (float)renderer_.virtual_h();
     renderer_.draw_rect(0, 0, vw, vh, {0.03f, 0.04f, 0.08f, 0.9f});
 
-    std::string hdr = "End of Day / Chapter Intermission";
+    int ch = get_local_flag("ChapterNumber");
+    std::string hdr = (ch > 0) ? ("End of Chapter " + std::to_string(ch) + " — Intermission")
+                               : "End of Day / Chapter Intermission";
     float hw = renderer_.measure_line_width(hdr, 18);
-    renderer_.draw_text(hdr, (vw - hw) * 0.5f, 80.f, vw, 18, {1, 0.92f, 0.78f, 1});
+    renderer_.draw_text(hdr, (vw - hw) * 0.5f, 64.f, vw, 18, {1, 0.92f, 0.78f, 1});
 
-    const char* opts[4] = {"Continue to Next Chapter", "View New TIPS", "Save Game", "Return to Title"};
-    for (int i = 0; i < 4; i++) {
-        UIRect r{(vw - 260.f) * 0.5f, 140.f + i * 48.f, 260.f, 36.f};
+    int new_cnt = (int)visible_tip_indices(0).size();
+    int all_cnt = (int)visible_tip_indices(1).size();
+    std::string opts[5] = {
+        "Continue to Next Chapter",
+        "View New TIPS (" + std::to_string(new_cnt) + ")",
+        "View Unlocked TIPS (" + std::to_string(all_cnt) + ")",
+        "Save Game",
+        "Return to Title",
+    };
+    for (int i = 0; i < 5; i++) {
+        UIRect r{(vw - 280.f) * 0.5f, 124.f + i * 46.f, 280.f, 36.f};
         bool sel = (ui_sel_ == i);
         renderer_.draw_rect(r.x, r.y, r.w, r.h, sel ? Color{0.62f, 0.16f, 0.18f, 0.95f} : Color{0.12f, 0.14f, 0.22f, 0.9f});
         float tw = renderer_.measure_line_width(opts[i], 14);
@@ -615,9 +636,15 @@ void GameEngine::render_extras() {
     float hw = renderer_.measure_line_width(hdr, 18);
     renderer_.draw_text(hdr, (vw - hw) * 0.5f, 70.f, vw, 18, {1, 0.92f, 0.78f, 1});
 
-    const char* opts[3] = {"View All TIPS", "Music Room (Hou+)", "Return to Title"};
+    int unlocked_global = (int)visible_tip_indices(2).size();
+    int total_tips = (int)assets_.chapter_meta().tips.size();
+    std::string opts[3] = {
+        "View Unlocked TIPS (" + std::to_string(unlocked_global) + " / " + std::to_string(total_tips) + ")",
+        "Music Room (Hou+)",
+        "Return to Title"
+    };
     for (int i = 0; i < 3; i++) {
-        UIRect r{(vw - 260.f) * 0.5f, 140.f + i * 50.f, 260.f, 38.f};
+        UIRect r{(vw - 290.f) * 0.5f, 140.f + i * 50.f, 290.f, 38.f};
         bool sel = (ui_sel_ == i);
         renderer_.draw_rect(r.x, r.y, r.w, r.h, sel ? Color{0.62f, 0.16f, 0.18f, 0.95f} : Color{0.12f, 0.14f, 0.22f, 0.9f});
         float tw = renderer_.measure_line_width(opts[i], 14);
@@ -928,8 +955,13 @@ void GameEngine::on_action_confirm() {
 
     if (st == UIState::Tips) {
         const auto& tips = assets_.chapter_meta().tips;
-        if (ui_sel_ >= 0 && ui_sel_ < (int)tips.size()) {
-            std::string sc = tips[(size_t)ui_sel_].script;
+        auto vis = visible_tip_indices();
+        if (ui_sel_ >= 0 && ui_sel_ < (int)vis.size()) {
+            int tidx = vis[(size_t)ui_sel_];
+            std::string sc = tips[(size_t)tidx].script;
+            msg_align_ = 0;
+            is_skipping_ = false;
+            is_auto_ = false;
             set_local_flag("LOCALWORK_NO_RESULT", 1);
             pop_ui();
             call_script(sc, "main");
@@ -943,17 +975,22 @@ void GameEngine::on_action_confirm() {
         if (ui_sel_ == 0) { // Continue
             set_local_flag("LOCALWORK_NO_RESULT", 0);
             pop_ui();
-        } else if (ui_sel_ == 1) { // View Tips
+        } else if (ui_sel_ == 1) { // View New Tips
             set_local_flag("LOCALWORK_NO_RESULT", 1);
             set_local_flag("TipsMode", 3);
             pop_ui();
-        } else if (ui_sel_ == 2) { // Save
+        } else if (ui_sel_ == 2) { // View All Unlocked Tips (Local)
+            set_local_flag("LOCALWORK_NO_RESULT", 1);
+            set_local_flag("TipsMode", 4);
+            pop_ui();
+        } else if (ui_sel_ == 3) { // Save
             saveload_mode_ = 1;
             refresh_save_slots();
             push_ui(UIState::SaveLoad);
-        } else if (ui_sel_ == 3) { // Title
+        } else if (ui_sel_ == 4) { // Title
             ui_stack_.clear();
             audio_.stop_all();
+            msg_align_ = 0;
             jump_to_script("flow", "Title");
         }
         return;
@@ -1027,7 +1064,20 @@ void GameEngine::on_action_cancel() {
         pop_ui();
         return;
     }
-    if (st == UIState::Tips || st == UIState::Extras || st == UIState::ChapterScreen || st == UIState::FragmentList) {
+    if (st == UIState::Tips) {
+        if (tips_mode_ == 0 || tips_mode_ == 1) {
+            set_local_flag("TipsMode", 2); // return to ChapterScreen
+            set_local_flag("LOCALWORK_NO_RESULT", 1);
+        } else if (tips_mode_ == 2) {
+            set_local_flag("TipsMode", 1); // return to Extras
+            set_local_flag("LOCALWORK_NO_RESULT", 1);
+        } else {
+            set_local_flag("LOCALWORK_NO_RESULT", 0);
+        }
+        pop_ui();
+        return;
+    }
+    if (st == UIState::Extras || st == UIState::ChapterScreen || st == UIState::FragmentList) {
         set_local_flag("LOCALWORK_NO_RESULT", 0);
         pop_ui();
         return;
@@ -1092,8 +1142,8 @@ void GameEngine::on_action_nav(int dx, int dy) {
         case UIState::TitleScreen: count = 5; break;
         case UIState::InGameMenu: count = 11; break;
         case UIState::Choice: count = std::max(1, (int)choices_.size()); break;
-        case UIState::Tips: count = std::max(1, (int)assets_.chapter_meta().tips.size()); break;
-        case UIState::ChapterScreen: count = 4; break;
+        case UIState::Tips: count = std::max(1, (int)visible_tip_indices().size()); break;
+        case UIState::ChapterScreen: count = 5; break;
         case UIState::Extras: count = 3; break;
         case UIState::FragmentList: count = std::max(1, (int)assets_.chapter_meta().fragments.size()); break;
         case UIState::MusicRoom: count = std::max(1, (int)assets_.chapter_meta().music_room.size()); break;

@@ -353,6 +353,7 @@ int GameEngine::get_global_flag(const std::string& name) const {
 }
 
 void GameEngine::set_global_flag(const std::string& name, int val) {
+    int prev = get_global_flag(name);
     global_flags_[name] = val;
     if (name == "GLanguage") use_english_ = (val != 0);
     if (name == "GArtStyle") {
@@ -363,6 +364,35 @@ void GameEngine::set_global_flag(const std::string& name, int val) {
             renderer_.clear_texture_cache();
         }
     }
+    if (val != prev && (name == assets_.chapter_meta().day_flag || name == "GFlag_GameClear")) {
+        save_globals();
+    }
+}
+
+std::vector<int> GameEngine::visible_tip_indices(int mode_override) const {
+    int mode = (mode_override >= 0) ? mode_override : tips_mode_;
+    const auto& tips = assets_.chapter_meta().tips;
+    int local_ch = get_local_flag("ChapterNumber");
+    const std::string& day_flag = assets_.chapter_meta().day_flag;
+    int global_ch = !day_flag.empty() ? std::max(get_global_flag(day_flag), local_ch) : local_ch;
+    bool cleared = (get_global_flag("GFlag_GameClear") != 0);
+
+    std::vector<int> out;
+    out.reserve(tips.size());
+    for (int i = 0; i < (int)tips.size(); i++) {
+        int uch = tips[(size_t)i].unlock_chapter;
+        if (mode == 0) {
+            // New TIPS unlocked in the current chapter intermission
+            if (local_ch > 0 && uch == local_ch) out.push_back(i);
+        } else if (mode == 1) {
+            // All TIPS unlocked so far in the current playthrough
+            if (uch <= local_ch) out.push_back(i);
+        } else {
+            // Global unlocked TIPS (Title -> Extras): unlocked up to highest reached chapter (or all if cleared)
+            if (cleared || uch <= global_ch) out.push_back(i);
+        }
+    }
+    return out;
 }
 
 void GameEngine::apply_config_flags() {
@@ -674,6 +704,7 @@ bool GameEngine::jump_to_script(const std::string& script, const std::string& bl
         else return false;
     }
     call_stack_.clear();
+    msg_align_ = 0;
     call_stack_.push_back(CallFrame{to_lower(script), blk, 0, {}, {}});
     return true;
 }
@@ -685,6 +716,9 @@ bool GameEngine::call_script(const std::string& script, const std::string& block
     if (cs->funcs.find(blk) == cs->funcs.end()) {
         if (!cs->parsed.function_order.empty()) blk = cs->parsed.function_order[0];
         else return false;
+    }
+    if (call_stack_.empty() || call_stack_.back().script_name != to_lower(script)) {
+        msg_align_ = 0;
     }
     call_stack_.push_back(CallFrame{to_lower(script), blk, 0, {}, {}});
     return true;
@@ -958,15 +992,24 @@ Value GameEngine::exec_call(const std::string& fn, const std::vector<const Expr*
         clear_on_input_ = false;
         return Value::null();
     }
-    if (fn == "SetValidityOfInput") { can_input_ = eval_arg(args, 0, frame).as_bool(); is_skipping_ = false; return Value::null(); }
+    if (fn == "SetValidityOfInput") { can_input_ = eval_arg(args, 0, frame).as_bool(); return Value::null(); }
     if (fn == "SetValidityOfSaving") { can_save_ = eval_arg(args, 0, frame).as_bool(); return Value::null(); }
     if (fn == "SetValidityOfLoading") { can_load_ = eval_arg(args, 0, frame).as_bool(); return Value::null(); }
     if (fn == "SetValidityOfSkipping") { can_skip_ = eval_arg(args, 0, frame).as_bool(); if (!can_skip_) is_skipping_ = false; return Value::null(); }
     if (fn == "SetValidityOfInterface") { interface_visible_ = eval_arg(args, 0, frame).as_bool(); return Value::null(); }
     if (fn == "SetValidityOfTextFade" || fn == "SetTextFade") return Value::null();
+    if (fn == "SetStyleOfMessageSwinging") {
+        msg_align_ = std::clamp(eval_arg(args, 0, frame).as_int(), 0, 2);
+        if (append_next_) {
+            const char* tag = (msg_align_ == 1) ? "<align=center>" : (msg_align_ == 2 ? "<align=right>" : "<align=left>");
+            text_en_ += tag;
+            text_jp_ += tag;
+        }
+        return Value::null();
+    }
     if (fn == "SetValidityOfUserEffectSpeed" || fn == "ActivateScreenEffectForcedly" ||
         fn == "EnableJumpingOfReturnIcon" || fn == "SetValidityOfWindowDisablingWhenGraphicsControl" ||
-        fn == "SetStyleOfMessageSwinging" || fn == "SetFontOfMessage" || fn == "GetAchievement" ||
+        fn == "SetFontOfMessage" || fn == "GetAchievement" ||
         fn == "CheckTipsAchievements" || fn == "PreloadBitmap" || fn == "ExecutePlannedControl" ||
         fn == "Update" || fn == "Break" || fn == "DebugMessage" || fn == "RotateBG" ||
         fn == "SetWindowBackground" || fn == "SetWindowNameBackground" || fn == "SetValidityOfFilmToFace" ||
@@ -1696,27 +1739,39 @@ Value GameEngine::exec_call(const std::string& fn, const std::vector<const Expr*
         return Value::null();
     }
     if (fn == "ChapterPreview" || fn == "ShowChapterPreview") {
+        is_skipping_ = false;
+        is_auto_ = false;
         push_ui(UIState::ChapterPreview);
         return Value::null();
     }
     if (fn == "ShowExtras" || fn == "ViewExtras") {
+        is_skipping_ = false;
+        is_auto_ = false;
         push_ui(UIState::Extras);
         return Value::null();
     }
     if (fn == "ShowChapterScreen" || fn == "ViewChapterScreen" || fn == "FragmentViewChapterScreen") {
+        is_skipping_ = false;
+        is_auto_ = false;
         push_ui(UIState::ChapterScreen);
         return Value::null();
     }
     if (fn == "ShowTips" || fn == "ViewTips") {
+        is_skipping_ = false;
+        is_auto_ = false;
         tips_mode_ = eval_arg(args, 0, frame).as_int();
         push_ui(UIState::Tips);
         return Value::null();
     }
     if (fn == "FragmentListScreen") {
+        is_skipping_ = false;
+        is_auto_ = false;
         push_ui(UIState::FragmentList);
         return Value::null();
     }
     if (fn == "OmakeScreenSection") {
+        is_skipping_ = false;
+        is_auto_ = false;
         push_ui(UIState::MusicRoom);
         return Value::null();
     }
@@ -1838,8 +1893,9 @@ void GameEngine::push_output_line(const std::string& jp_name, const std::string&
     std::string et = replace_all(en_text, "\\n", "\n");
 
     if (!append_next_) {
-        text_en_ = format_with_name(en_name, et, name_format_en_);
-        text_jp_ = format_with_name(jp_name, jt, name_format_jp_);
+        const char* align_prefix = (msg_align_ == 1) ? "<align=center>" : (msg_align_ == 2 ? "<align=right>" : "");
+        text_en_ = std::string(align_prefix) + format_with_name(en_name, et, name_format_en_);
+        text_jp_ = std::string(align_prefix) + format_with_name(jp_name, jt, name_format_jp_);
     } else {
         // Insert space between appended English sentences when previous line ended with punctuation/word
         if (!text_en_.empty() && !et.empty()) {

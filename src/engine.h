@@ -187,6 +187,7 @@ private:
     void set_local_flag(const std::string& name, int val);
     int get_global_flag(const std::string& name) const;
     void set_global_flag(const std::string& name, int val);
+    std::vector<int> visible_tip_indices(int mode_override = -1) const;
     void load_globals();
     void save_globals();
     void take_save_snapshot(const std::string& custom_desc = "");
@@ -296,6 +297,7 @@ private:
     int total_visible_chars_ = 0;
     bool is_typing_ = false;
     int override_text_speed_ = -1;
+    int msg_align_ = 0; // 0=left, 1=center, 2=right (SetStyleOfMessageSwinging)
     int font_size_ = 18;
     Color text_color_{1, 1, 1, 1};
     Color name_color_{1, 1, 1, 1};

@@ -561,6 +561,26 @@ void Renderer::draw_fbo(const FBO& src, float x, float y, float w, float h,
     draw_quad(src.tex, 0, mask_tex, x + w * 0.5f, y + h * 0.5f, w, h, 0.f, alpha, range, fuzziness, direction, bs, {1, 1, 1, 1}, true);
 }
 
+static uint32_t map_fallback_codepoint(uint32_t cp) {
+    // Map CJK / full-width punctuation to clean Latin/Unicode equivalents when a CJK font is absent
+    switch (cp) {
+        case 0x3000: return ' ';    // Ideographic space
+        case 0x30FB: return 0x2022; // Katakana middle dot '・' -> bullet '•'
+        case 0x300C: case 0x300E: return 0x201C; // 「 『 -> “
+        case 0x300D: case 0x300F: return 0x201D; // 」 』 -> ”
+        case 0x3001: return ',';    // 、
+        case 0x3002: return '.';    // 。
+        case 0x301C: case 0xFF5E: return '~'; // 〜 ～
+        case 0x2015: case 0x2500: return 0x2014; // ― ─ -> —
+        case 0x2018: case 0x2019: return '\'';
+        case 0x201C: case 0x201D: return '"';
+        case 0x2212: return '-';
+        default: break;
+    }
+    if (cp >= 0xFF01 && cp <= 0xFF5E) return cp - 0xFEE0; // Fullwidth ASCII (! .. ~)
+    return 0;
+}
+
 const GlyphInfo* Renderer::get_glyph(uint32_t cp, int pixel_size) {
     pixel_size = std::clamp(pixel_size, 8, 64);
     GlyphKey key{cp, pixel_size};
@@ -574,6 +594,17 @@ const GlyphInfo* Renderer::get_glyph(uint32_t cp, int pixel_size) {
     for (FT_Face f : faces_) {
         FT_UInt idx = FT_Get_Char_Index(f, cp);
         if (idx != 0) { chosen = f; gidx = idx; break; }
+    }
+    // Try graceful punctuation/fullwidth fallback before resorting to '?'
+    if (!chosen) {
+        uint32_t fb = map_fallback_codepoint(cp);
+        while (fb != 0 && !chosen) {
+            for (FT_Face f : faces_) {
+                FT_UInt idx = FT_Get_Char_Index(f, fb);
+                if (idx != 0) { chosen = f; gidx = idx; break; }
+            }
+            if (!chosen) fb = (fb > 127) ? map_fallback_codepoint(fb) : 0;
+        }
     }
     if (!chosen && !faces_.empty()) {
         chosen = faces_[0];
@@ -680,11 +711,38 @@ Renderer::TextMetrics Renderer::draw_text(const std::string& utf8, float x, floa
         return ww;
     };
 
+    // Two-pass per-line layout: supports <align=left|center|right>, strips leading spaces on soft-wrap
+    struct PlacedGlyph {
+        const GlyphInfo* g;
+        float rel_x;
+        int size;
+        Color col;
+    };
+    struct VisualLine {
+        int align = 0; // 0=left, 1=center, 2=right
+        float y = 0.f;
+        float width = 0.f;
+        std::vector<PlacedGlyph> glyphs;
+    };
+
+    std::vector<VisualLine> lines;
+    int cur_align = 0;
+    lines.push_back(VisualLine{cur_align, y, 0.f, {}});
+
+    auto start_new_line = [&](bool soft_wrap) {
+        (void)soft_wrap;
+        cur_x = x;
+        cur_y += line_h;
+        tm.line_count++;
+        lines.push_back(VisualLine{cur_align, cur_y, 0.f, {}});
+    };
+
     size_t pos = 0;
     int visible_count = 0;
     bool at_word_start = true;
+    bool skip_soft_wrap_spaces = false;
     while (pos < utf8.size()) {
-        // Parse only known inline rich-text tags: <color=#RRGGBB>, </color>, <size=...>, </size>, <b>, <i>, <line-h=...>
+        // Parse only known inline rich-text tags: <color=#RRGGBB>, </color>, <size=...>, </size>, <align=...>, </align>, <b>, <i>, <line-h=...>
         if (utf8[pos] == '<') {
             size_t end = utf8.find('>', pos);
             if (end != std::string::npos && end - pos < 40) {
@@ -701,6 +759,17 @@ Renderer::TextMetrics Renderer::draw_text(const std::string& utf8, float x, floa
                     known = true;
                     if (!col_stack.empty()) { cur_col = col_stack.back(); col_stack.pop_back(); }
                     else cur_col = base_color;
+                } else if (tag.rfind("align=", 0) == 0) {
+                    known = true;
+                    std::string av = tag.substr(6);
+                    if (av == "center") cur_align = 1;
+                    else if (av == "right") cur_align = 2;
+                    else cur_align = 0;
+                    if (lines.back().glyphs.empty()) lines.back().align = cur_align;
+                } else if (tag == "/align") {
+                    known = true;
+                    cur_align = 0;
+                    if (lines.back().glyphs.empty()) lines.back().align = cur_align;
                 } else if (tag.rfind("size=", 0) == 0) {
                     known = true;
                     std::string sv = tag.substr(5);
@@ -725,45 +794,70 @@ Renderer::TextMetrics Renderer::draw_text(const std::string& utf8, float x, floa
         uint32_t cp = utf8_next(utf8, pos);
         if (cp == '\r') continue;
         if (cp == '\n') {
-            cur_x = x;
-            cur_y += line_h;
-            tm.line_count++;
+            start_new_line(false);
             at_word_start = true;
+            skip_soft_wrap_spaces = false;
             visible_count++;
             continue;
         }
 
+        if (skip_soft_wrap_spaces && cp == ' ') {
+            visible_count++;
+            at_word_start = true;
+            continue;
+        }
+        skip_soft_wrap_spaces = false;
+
         if (at_word_start && cp != ' ' && cp < 0x3000 && max_w > 0.f) {
             float ww = next_word_width(before);
             if (cur_x > x && cur_x + ww > x + max_w) {
-                cur_x = x;
-                cur_y += line_h;
-                tm.line_count++;
+                start_new_line(true);
             }
         }
         at_word_start = (cp == ' ' || cp == '\t' || cp >= 0x3000);
 
         const GlyphInfo* g = get_glyph(cp, cur_size);
         if (max_w > 0.f && cur_x > x && cur_x + g->advance > x + max_w) {
-            cur_x = x;
-            cur_y += line_h;
-            tm.line_count++;
+            start_new_line(true);
+            if (cp == ' ') {
+                skip_soft_wrap_spaces = true;
+                visible_count++;
+                continue;
+            }
         }
 
-        float baseline = cur_y + (float)cur_size;
-        float gx = std::floor(cur_x + g->bearing_x);
-        float gy = std::floor(baseline - g->bearing_y);
-        if (shadow && g->tex && !measure_only) {
-            Color sh{0.f, 0.f, 0.f, cur_col.a * 0.85f};
-            draw_glyph_quad(g, gx + 1.f, gy + 1.f, sh);
-        }
-        draw_glyph_quad(g, gx, gy, cur_col);
+        lines.back().glyphs.push_back(PlacedGlyph{g, cur_x - x, cur_size, cur_col});
         cur_x += (float)g->advance;
+        lines.back().width = cur_x - x;
         visible_count++;
     }
 
-    tm.end_x = cur_x;
-    tm.end_y = cur_y;
+    float final_x = x;
+    float final_y = y;
+    for (const auto& ln : lines) {
+        float x_off = 0.f;
+        if (max_w > 0.f && ln.width < max_w) {
+            if (ln.align == 1) x_off = (max_w - ln.width) * 0.5f;
+            else if (ln.align == 2) x_off = (max_w - ln.width);
+        }
+        if (!measure_only) {
+            for (const auto& pg : ln.glyphs) {
+                float baseline = ln.y + (float)pg.size;
+                float gx = std::floor(x + x_off + pg.rel_x + pg.g->bearing_x);
+                float gy = std::floor(baseline - pg.g->bearing_y);
+                if (shadow && pg.g->tex) {
+                    Color sh{0.f, 0.f, 0.f, pg.col.a * 0.85f};
+                    draw_glyph_quad(pg.g, gx + 1.f, gy + 1.f, sh);
+                }
+                draw_glyph_quad(pg.g, gx, gy, pg.col);
+            }
+        }
+        final_x = x + x_off + ln.width;
+        final_y = ln.y;
+    }
+
+    tm.end_x = final_x;
+    tm.end_y = final_y;
     return tm;
 }
 

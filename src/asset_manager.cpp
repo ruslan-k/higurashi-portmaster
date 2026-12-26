@@ -362,7 +362,8 @@ std::vector<fs::path> AssetManager::find_fonts() const {
     cands.push_back(fs::current_path() / "fonts" / "font.ttf");
     cands.push_back(fs::current_path() / "fonts" / "DejaVuSans.ttf");
     cands.push_back(game_root_ / "fonts" / "font.ttf");
-    // Standard Arch Linux / Arch-R / Debian / Fedora font locations
+    cands.push_back(game_root_ / "fonts" / "NotoSansJP-Regular.ttf");
+    // Standard Arch Linux / Arch-R / ROCKNIX / Debian / Fedora font locations
     const char* sys_fonts[] = {
         "/usr/share/fonts/noto/NotoSans-Regular.ttf",
         "/usr/share/fonts/TTF/DejaVuSans.ttf",
@@ -371,7 +372,10 @@ std::vector<fs::path> AssetManager::find_fonts() const {
         "/usr/share/fonts/google-noto/NotoSans-Regular.ttf",
         "/usr/share/fonts/liberation-sans-fonts/LiberationSans-Regular.ttf",
         "/usr/share/fonts/TTF/LiberationSans-Regular.ttf",
-        // CJK fallback fonts (Japanese) - Arch Linux ARM / Arch-R / Debian / Fedora
+        "/usr/share/fonts/liberation/LiberationSans-Regular.ttf",
+        // CJK fallback fonts (Japanese) - Arch-R / ROCKNIX / PortMaster / Debian / Fedora
+        "/usr/share/fonts/noto/NotoSansJP-Regular.ttf",
+        "/usr/share/fonts/TTF/NotoSansJP-Regular.ttf",
         "/usr/share/fonts/OTF/ipag.ttf",
         "/usr/share/fonts/OTF/ipagp.ttf",
         "/usr/share/fonts/opentype/ipafont-gothic/ipag.ttf",
@@ -381,6 +385,8 @@ std::vector<fs::path> AssetManager::find_fonts() const {
         "/usr/share/fonts/opentype/noto/NotoSansCJK-Regular.ttc",
         "/usr/share/fonts/TTF/VL-Gothic-Regular.ttf",
         "/usr/share/fonts/vlgothic/VL-Gothic-Regular.ttf",
+        "/storage/.config/ppsspp/assets/NotoSansJP-Regular.ttf",
+        "/usr/share/ppsspp/assets/NotoSansJP-Regular.ttf",
     };
     for (const char* f : sys_fonts) {
         if (fs::exists(f)) cands.emplace_back(f);
