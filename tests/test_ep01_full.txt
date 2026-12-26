@@ -1,0 +1,122 @@
+# Comprehensive end-to-end test for Higurashi Ch.1 Onikakushi
+# Exercises: LanguagePrompt (EN + JP font rendering!), BrandLogo mask wipe, TitleScreen,
+# Config mouse slider, Extras -> Tips -> return to TitleScreen, ChapterPreview,
+# Real Day 1 gameplay with Hinamizawa CG + Character Bustshots, Backlog + wheel scroll,
+# Save Slot 1, InGameMenu (right-click + D-pad), Art Style switch, Japanese switch, QuickSave/QuickLoad!
+
+0.40 assert_state LanguagePrompt
+0.10 move 320 234
+0.10 dump /out/01_language_prompt.png
+0.10 click 320 234
+
+# Click through BrandLogo & Title intro animations cleanly
+0.15 click 320 240
+0.15 click 320 240
+0.15 click 320 240
+0.15 click 320 240
+0.15 click 320 240
+0.15 click 320 240
+0.15 click 320 240
+0.15 click 320 240
+0.15 click 320 240
+0.15 click 320 240
+0.15 click 320 240
+0.15 click 320 240
+0.25 assert_state TitleScreen
+0.10 move 320 272
+0.10 dump /out/02_title_screen.png
+
+# Test Config menu via Mouse Click + Slider click + Right-Click back
+0.10 click 320 352
+0.15 assert_state Config
+0.10 click 440 172
+0.10 dump /out/03_config_screen.png
+0.10 rclick
+0.15 assert_state TitleScreen
+
+# Test Extras -> TIPS -> Back to TitleScreen (verifies our Extras->Title fix!)
+0.10 click 320 392
+0.25 click 320 240
+0.35 assert_state Extras
+0.10 click 320 159
+0.20 assert_state Tips
+0.10 dump /out/04_tips_screen.png
+0.10 rclick
+0.15 click 320 240
+0.15 click 320 240
+0.15 click 320 240
+0.15 click 320 240
+0.15 click 320 240
+0.15 click 320 240
+0.15 click 320 240
+0.15 click 320 240
+0.25 assert_state TitleScreen
+
+# Start New Game -> ChapterPreview -> Start Chapter
+0.10 click 320 272
+0.20 click 320 240
+0.20 click 320 240
+0.20 click 320 240
+0.20 click 320 240
+0.20 click 320 240
+0.20 assert_state ChapterPreview
+0.10 move 216 426
+0.10 dump /out/05_chapter_preview.png
+0.10 click 216 426
+
+# Advance past opening & skip into Day 1 Hinamizawa daytime CG + Rena bustshot!
+0.15 click 320 240
+0.15 click 320 240
+0.15 click 320 240
+0.15 click 320 240
+0.15 click 320 240
+0.15 key skip
+4.50 key skip
+0.15 click 320 240
+0.15 click 320 240
+0.20 assert_state Normal
+0.10 dump /out/06_day1_cg_bustshot.png
+
+# Test Hide Window (L1 / bottom bar click) to admire CG + bustshot unobstructed
+0.10 click 600 465
+0.15 dump /out/07_cg_unobstructed.png
+0.10 click 320 240
+
+# Test Bottom-Bar Mouse Click -> Backlog + Mouse Wheel + Right-Click Close
+0.10 click 390 465
+0.15 assert_state Backlog
+0.10 scroll 1
+0.10 dump /out/08_backlog.png
+0.10 rclick
+0.15 assert_state Normal
+
+# Test Bottom-Bar Mouse Click -> Save Slot 1
+0.10 click 110 465
+0.15 assert_state SaveLoad
+0.10 dump /out/09_saveload.png
+0.10 click 200 78
+0.15 assert_state Normal
+
+# Test Right-Click -> In-Game Menu -> Switch to Japanese & Classic Art -> verify live reload!
+0.10 rclick
+0.15 assert_state InGameMenu
+0.10 key down
+0.10 key down
+0.10 dump /out/10_ingame_menu.png
+# Click Language toggle (row 8: py=42, y=42+42+8*31 = 332 -> 345)
+0.10 click 320 345
+# Click Art toggle (row 7: y=314)
+0.10 click 320 314
+0.10 rclick
+0.20 assert_state Normal
+0.10 dump /out/11_japanese_classic_art.png
+
+# Test QuickSave & QuickLoad
+0.10 key quicksave
+0.15 click 320 240
+0.15 click 320 240
+0.15 key quickload
+0.20 assert_state Normal
+0.10 dump /out/12_after_quickload.png
+
+0.10 quit

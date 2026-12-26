@@ -1,0 +1,24 @@
+# Smoke test for Higurashi Ch.8 Matsuribayashi (Unity 5.6.7f1)
+0.35 assert_state LanguagePrompt
+0.10 click 320 234
+0.15 click 320 240
+0.15 click 320 240
+0.15 click 320 240
+0.15 click 320 240
+0.15 click 320 240
+0.15 click 320 240
+0.15 click 320 240
+0.15 click 320 240
+0.15 click 320 240
+0.15 click 320 240
+0.15 click 320 240
+0.15 click 320 240
+0.15 click 320 240
+0.15 click 320 240
+0.15 click 320 240
+0.15 click 320 240
+0.15 click 320 240
+0.15 click 320 240
+0.30 assert_state TitleScreen
+0.10 dump /out/ep08_title.png
+0.10 quit

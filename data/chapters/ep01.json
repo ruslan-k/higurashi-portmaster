@@ -1,0 +1,150 @@
+{
+  "episode": "ep01",
+  "dataDir": "HigurashiEp01_Data",
+  "titleEn": "Higurashi Ch.1 Onikakushi",
+  "titleJp": "ひぐらしのなく頃に 鬼隠し編",
+  "titleExtrasBlock": "ViewTipsDisplay",
+  "tips": [
+    {
+      "id": 0,
+      "script": "onik_tips_01",
+      "unlockChapter": 1,
+      "title": "We're a mixed grade?",
+      "titleJp": "うちって学年混在？"
+    },
+    {
+      "id": 1,
+      "script": "onik_tips_02",
+      "unlockChapter": 1,
+      "title": "We don't have a uniform?",
+      "titleJp": "うちって制服自由？"
+    },
+    {
+      "id": 2,
+      "script": "onik_tips_03",
+      "unlockChapter": 2,
+      "title": "The Maebara Manor",
+      "titleJp": "前原屋敷"
+    },
+    {
+      "id": 3,
+      "script": "onik_tips_04",
+      "unlockChapter": 2,
+      "title": "The dam site murder/dismemberment (Newspaper edition)",
+      "titleJp": "ダム現場のバラバラ殺人（新聞版）"
+    },
+    {
+      "id": 4,
+      "script": "onik_tips_05",
+      "unlockChapter": 3,
+      "title": "The Hinamizawa Dam Project",
+      "titleJp": "雛見沢ダム計画"
+    },
+    {
+      "id": 5,
+      "script": "onik_tips_06",
+      "unlockChapter": 3,
+      "title": "Special tabloid report",
+      "titleJp": "週刊誌の特集記事"
+    },
+    {
+      "id": 6,
+      "script": "onik_tips_07",
+      "unlockChapter": 4,
+      "title": "What kind of name is Rena?",
+      "titleJp": "レナってどういう名前だよ？"
+    },
+    {
+      "id": 7,
+      "script": "onik_tips_08",
+      "unlockChapter": 5,
+      "title": "Community Notice",
+      "titleJp": "回覧板"
+    },
+    {
+      "id": 8,
+      "script": "onik_tips_09",
+      "unlockChapter": 7,
+      "title": "Houjou couple's falling incident",
+      "titleJp": "北条両親の転落事故"
+    },
+    {
+      "id": 9,
+      "script": "onik_tips_10",
+      "unlockChapter": 7,
+      "title": "The terminal illness death of Shinto Priest Furude",
+      "titleJp": "古手神社の神主の病死"
+    },
+    {
+      "id": 10,
+      "script": "onik_tips_11",
+      "unlockChapter": 7,
+      "title": "Housewife murder",
+      "titleJp": "主婦殺人事件"
+    },
+    {
+      "id": 11,
+      "script": "onik_tips_12",
+      "unlockChapter": 7,
+      "title": "Radio Log",
+      "titleJp": "無線記録"
+    },
+    {
+      "id": 12,
+      "script": "onik_tips_13",
+      "unlockChapter": 8,
+      "title": "There are more than four perpetrators?",
+      "titleJp": "犯人は４人以上？"
+    },
+    {
+      "id": 13,
+      "script": "onik_tips_14",
+      "unlockChapter": 8,
+      "title": "Search notice",
+      "titleJp": "捜査メモ"
+    },
+    {
+      "id": 14,
+      "script": "onik_tips_15",
+      "unlockChapter": 9,
+      "title": "Notice from the police chief",
+      "titleJp": "本部長通達"
+    },
+    {
+      "id": 15,
+      "script": "onik_tips_16",
+      "unlockChapter": 10,
+      "title": "What's a drug that makes you commit suicide?",
+      "titleJp": "自殺を誘発するクスリは？"
+    },
+    {
+      "id": 16,
+      "script": "onik_tips_17",
+      "unlockChapter": 10,
+      "title": "Threat",
+      "titleJp": "脅迫"
+    },
+    {
+      "id": 17,
+      "script": "onik_tips_18",
+      "unlockChapter": 11,
+      "title": "Not feeling so hot",
+      "titleJp": "元気ないね。"
+    },
+    {
+      "id": 18,
+      "script": "onik_tips_19",
+      "unlockChapter": 13,
+      "title": "Split personality???",
+      "titleJp": "二重人格？？？"
+    },
+    {
+      "id": 19,
+      "script": "onik_tips_20",
+      "unlockChapter": 13,
+      "title": "At the Seventh Mart",
+      "titleJp": "セブンスマートにて"
+    }
+  ],
+  "dayFlag": "GOnikakushiDay"
+}

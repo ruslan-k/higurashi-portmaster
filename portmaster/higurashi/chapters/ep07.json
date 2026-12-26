@@ -1,0 +1,101 @@
+{
+  "episode": "ep07",
+  "dataDir": "HigurashiEp07_Data",
+  "titleEn": "Higurashi Ch.7 Minagoroshi",
+  "titleJp": "ひぐらしのなく頃に 皆殺し編",
+  "titleExtrasBlock": "ViewTipsDisplay",
+  "tips": [
+    {
+      "id": 38,
+      "script": "_mina_tips_001",
+      "unlockChapter": 0,
+      "title": "To my granddaughter",
+      "titleJp": "＊代子へ"
+    },
+    {
+      "id": 39,
+      "script": "_mina_tips_002",
+      "unlockChapter": 0,
+      "title": "Good times with Oyashiro-sama",
+      "titleJp": "オヤシロさまも団欒"
+    },
+    {
+      "id": 40,
+      "script": "_mina_tips_003",
+      "unlockChapter": 0,
+      "title": "The Two of Us",
+      "titleJp": "僕とボク"
+    },
+    {
+      "id": 41,
+      "script": "_mina_tips_004",
+      "unlockChapter": 0,
+      "title": "Before the Flight",
+      "titleJp": "高飛び直前"
+    },
+    {
+      "id": 42,
+      "script": "_mina_tips_005",
+      "unlockChapter": 0,
+      "title": "Wet Blanket",
+      "titleJp": "出鼻に釘"
+    },
+    {
+      "id": 43,
+      "script": "_mina_tips_006",
+      "unlockChapter": 0,
+      "title": "Receptionist's note",
+      "titleJp": "受付メモ"
+    },
+    {
+      "id": 44,
+      "script": "_mina_tips_007",
+      "unlockChapter": 0,
+      "title": "The Bankbook Frustration",
+      "titleJp": "鬱積と通帳"
+    },
+    {
+      "id": 45,
+      "script": "_mina_tips_008",
+      "unlockChapter": 0,
+      "title": "No relations",
+      "titleJp": "背後関係は無し"
+    },
+    {
+      "id": 46,
+      "script": "_mina_tips_009",
+      "unlockChapter": 0,
+      "title": "Sending the Brat Back",
+      "titleJp": "疫病神と復学"
+    },
+    {
+      "id": 47,
+      "script": "_mina_tips_010",
+      "unlockChapter": 0,
+      "title": "A Civil Servant's Preparations",
+      "titleJp": "公務員の心構え"
+    },
+    {
+      "id": 48,
+      "script": "_mina_tips_011",
+      "unlockChapter": 0,
+      "title": "A discolored notebook",
+      "titleJp": " 色褪せたノート"
+    },
+    {
+      "id": 49,
+      "script": "_mina_tips_012",
+      "unlockChapter": 0,
+      "title": "Another discolored notebook",
+      "titleJp": "色褪せたノートU・V"
+    },
+    {
+      "id": 50,
+      "script": "_mina_tips_013",
+      "unlockChapter": 0,
+      "title": "This Fragment's End",
+      "titleJp": "カケラ遊びの最後に"
+    }
+  ],
+  "dayFlag": "GMinagoroshiDay"
+}

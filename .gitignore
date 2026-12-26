@@ -1,0 +1,11 @@
+build/
+build-*/
+out/
+*.zip
+portmaster/higurashi/gamedata/*
+!portmaster/higurashi/gamedata/.gitkeep
+portmaster/higurashi/saves/*
+!portmaster/higurashi/saves/.gitkeep
+portmaster/higurashi/logs/
+*.log
+.DS_Store

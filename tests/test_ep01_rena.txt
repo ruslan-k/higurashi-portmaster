@@ -1,0 +1,18 @@
+# Test real character bustshot rendering (Rena + Mion) in onik_002: Modern vs Original Classic sprites!
+0.15 key skip
+2.50 key skip
+0.20 click 320 240
+0.20 click 320 240
+0.20 assert_state Normal
+0.10 dump /out/rena_modern_text.png
+0.10 key hide
+0.15 dump /out/rena_modern_clean.png
+0.10 key hide
+# Switch Art Style to Original Classic (Ryukishi07)
+0.10 rclick
+0.15 assert_state InGameMenu
+0.10 click 320 314
+0.10 rclick
+0.20 key hide
+0.15 dump /out/rena_classic_clean.png
+0.10 quit

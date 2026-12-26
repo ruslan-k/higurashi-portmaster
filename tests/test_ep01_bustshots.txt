@@ -1,0 +1,20 @@
+# Test Day 1 bright Hinamizawa CG + Rena/Mion character bustshots + live Modern <-> Classic art toggle!
+0.15 key skip
+2.80 key skip
+0.25 click 320 240
+0.25 click 320 240
+0.20 assert_state Normal
+0.10 dump /out/bustshot_modern_text.png
+# Hide text window via bottom-bar mouse click to inspect CG + bustshot unobstructed
+0.10 click 600 465
+0.15 dump /out/bustshot_modern_clean.png
+0.10 click 320 240
+# Switch Art Style to Classic (Original Ryukishi07 sprites!) via In-Game Menu right-click
+0.10 rclick
+0.15 assert_state InGameMenu
+0.10 click 320 314
+0.10 rclick
+0.20 assert_state Normal
+0.10 click 600 465
+0.15 dump /out/bustshot_classic_clean.png
+0.10 quit

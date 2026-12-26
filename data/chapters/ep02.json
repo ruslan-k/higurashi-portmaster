@@ -1,0 +1,178 @@
+{
+  "episode": "ep02",
+  "dataDir": "HigurashiEp02_Data",
+  "titleEn": "Higurashi Ch.2 Watanagashi",
+  "titleJp": "ひぐらしのなく頃に 綿流し編",
+  "titleExtrasBlock": "ViewTipsDisplay",
+  "tips": [
+    {
+      "id": 21,
+      "script": "wata_tips_01",
+      "unlockChapter": 1,
+      "title": "Who's Mion's Uncle?",
+      "titleJp": "魅音の叔父さんって？"
+    },
+    {
+      "id": 22,
+      "script": "wata_tips_02",
+      "unlockChapter": 2,
+      "title": "Is There Really a Shion?",
+      "titleJp": "詩音って本当にいるの？"
+    },
+    {
+      "id": 23,
+      "script": "wata_tips_03",
+      "unlockChapter": 2,
+      "title": "An Introduction to Angel Mort",
+      "titleJp": "エンジェルモート紹介記事"
+    },
+    {
+      "id": 24,
+      "script": "wata_tips_04",
+      "unlockChapter": 3,
+      "title": "It Was Delicious",
+      "titleJp": "ごちそうさま"
+    },
+    {
+      "id": 25,
+      "script": "wata_tips_05",
+      "unlockChapter": 4,
+      "title": "Details of the Delinquent Three",
+      "titleJp": "三人組の顛末"
+    },
+    {
+      "id": 26,
+      "script": "wata_tips_06",
+      "unlockChapter": 5,
+      "title": "It Hasn't Been a While",
+      "titleJp": "初めましてじゃないです"
+    },
+    {
+      "id": 27,
+      "script": "wata_tips_07",
+      "unlockChapter": 7,
+      "title": "From the Scrapbook I",
+      "titleJp": "スクラップ帳より"
+    },
+    {
+      "id": 28,
+      "script": "wata_tips_08",
+      "unlockChapter": 7,
+      "title": "From the Scrapbook II",
+      "titleJp": "スクラップ帳より"
+    },
+    {
+      "id": 29,
+      "script": "wata_tips_09",
+      "unlockChapter": 7,
+      "title": "From the Scrapbook III",
+      "titleJp": "スクラップ帳より"
+    },
+    {
+      "id": 30,
+      "script": "wata_tips_10",
+      "unlockChapter": 7,
+      "title": "Festival's Around the Corner",
+      "titleJp": "いよいよお祭り"
+    },
+    {
+      "id": 31,
+      "script": "wata_tips_11",
+      "unlockChapter": 8,
+      "title": "From the Scrapbook IV",
+      "titleJp": "スクラップ帳より"
+    },
+    {
+      "id": 32,
+      "script": "wata_tips_12",
+      "unlockChapter": 8,
+      "title": "From the Scrapbook V",
+      "titleJp": "スクラップ帳より"
+    },
+    {
+      "id": 33,
+      "script": "wata_tips_13",
+      "unlockChapter": 8,
+      "title": "After the Festival",
+      "titleJp": "後夜祭"
+    },
+    {
+      "id": 34,
+      "script": "wata_tips_14",
+      "unlockChapter": 10,
+      "title": "From the Scrapbook VI",
+      "titleJp": "スクラップ帳より"
+    },
+    {
+      "id": 35,
+      "script": "wata_tips_15",
+      "unlockChapter": 10,
+      "title": "From the Scrapbook VII",
+      "titleJp": "スクラップ帳より"
+    },
+    {
+      "id": 36,
+      "script": "wata_tips_16",
+      "unlockChapter": 10,
+      "title": "Late-Night Phone Call",
+      "titleJp": "深夜の電話"
+    },
+    {
+      "id": 37,
+      "script": "wata_tips_17",
+      "unlockChapter": 12,
+      "title": "From the Scrapbook VIII",
+      "titleJp": "脅迫"
+    },
+    {
+      "id": 38,
+      "script": "wata_tips_18",
+      "unlockChapter": 12,
+      "title": "Their Punishment Isn't Over?",
+      "titleJp": "４人だけの罪に終わらない？"
+    },
+    {
+      "id": 39,
+      "script": "wata_tips_19",
+      "unlockChapter": 14,
+      "title": "From the Scrapbook IX",
+      "titleJp": "スクラップ帳より"
+    },
+    {
+      "id": 40,
+      "script": "wata_tips_20",
+      "unlockChapter": 14,
+      "title": "The Elderly Leader of the Sonozaki Family?",
+      "titleJp": "園崎家の老当主は？"
+    },
+    {
+      "id": 41,
+      "script": "wata_tips_21",
+      "unlockChapter": 14,
+      "title": "From the Scrapbook X",
+      "titleJp": "スクラップ帳より"
+    },
+    {
+      "id": 42,
+      "script": "wata_tips_22",
+      "unlockChapter": 14,
+      "title": "Request Denied",
+      "titleJp": "請求却下"
+    },
+    {
+      "id": 43,
+      "script": "wata_tips_23",
+      "unlockChapter": 16,
+      "title": "From the Scrapbook XI",
+      "titleJp": "スクラップ帳より"
+    },
+    {
+      "id": 44,
+      "script": "wata_tips_24",
+      "unlockChapter": 16,
+      "title": "At the Suzu Mahjong Parlor",
+      "titleJp": "雀荘「鈴」"
+    }
+  ],
+  "dayFlag": "GWatanagashiDay"
+}

@@ -1,0 +1,108 @@
+{
+  "episode": "ep04",
+  "dataDir": "HigurashiEp04_Data",
+  "titleEn": "Higurashi Ch.4 Himatsubushi",
+  "titleJp": "ひぐらしのなく頃に 暇潰し編",
+  "titleExtrasBlock": "ViewTipsDisplay",
+  "tips": [
+    {
+      "id": 64,
+      "script": "hima_tips_01",
+      "unlockChapter": 1,
+      "title": "Phone Call with Yukie",
+      "titleJp": "雪絵との電話"
+    },
+    {
+      "id": 65,
+      "script": "hima_tips_02",
+      "unlockChapter": 1,
+      "title": "A Record of Opening Remarks",
+      "titleJp": "来賓挨拶用原稿"
+    },
+    {
+      "id": 66,
+      "script": "hima_tips_03",
+      "unlockChapter": 1,
+      "title": "Gears and Fire and the Taste of Honey",
+      "titleJp": "歯車と火事と蜜の味"
+    },
+    {
+      "id": 67,
+      "script": "hima_tips_04",
+      "unlockChapter": 1,
+      "title": "The Chick in the Trunk",
+      "titleJp": "トランクの雛"
+    },
+    {
+      "id": 68,
+      "script": "hima_tips_05",
+      "unlockChapter": 2,
+      "title": "Going Smoothly",
+      "titleJp": "順調"
+    },
+    {
+      "id": 69,
+      "script": "hima_tips_06",
+      "unlockChapter": 2,
+      "title": "Why I Like Rainy Days",
+      "titleJp": "雨雲に恋して"
+    },
+    {
+      "id": 70,
+      "script": "hima_tips_07",
+      "unlockChapter": 2,
+      "title": "Barley Tea and Black Tea and a Millstone",
+      "titleJp": "麦茶と紅茶と石臼と"
+    },
+    {
+      "id": 71,
+      "script": "hima_tips_08",
+      "unlockChapter": 3,
+      "title": "The Investigation Runs Aground",
+      "titleJp": "調査は暗礁"
+    },
+    {
+      "id": 72,
+      "script": "hima_tips_09",
+      "unlockChapter": 3,
+      "title": "What's in the Box?",
+      "titleJp": "箱選びゲーム"
+    },
+    {
+      "id": 73,
+      "script": "hima_tips_10",
+      "unlockChapter": 3,
+      "title": "The Glint in the Demon's Eye",
+      "titleJp": "鬼の目にも何とか"
+    },
+    {
+      "id": 74,
+      "script": "hima_tips_11",
+      "unlockChapter": 4,
+      "title": "A Very Kind Person",
+      "titleJp": "とてもやさしい人なの"
+    },
+    {
+      "id": 75,
+      "script": "hima_tips_12",
+      "unlockChapter": 5,
+      "title": "Mother's Diary",
+      "titleJp": "母の日記"
+    },
+    {
+      "id": 76,
+      "script": "hima_tips_13",
+      "unlockChapter": 5,
+      "title": "Mother's Diary",
+      "titleJp": "母の日記"
+    },
+    {
+      "id": 77,
+      "script": "hima_tips_14",
+      "unlockChapter": 5,
+      "title": "Mother's Diary",
+      "titleJp": "母の日記"
+    }
+  ],
+  "dayFlag": "GHimatsubushiDay"
+}

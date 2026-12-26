@@ -1,0 +1,10 @@
+# Test real Select(2, Item) choice dialog in Ch.4 Himatsubushi (hima_tips_09, line 208)
+0.15 key skip
+4.50 key skip
+0.30 assert_state Choice
+0.10 move 320 212
+0.10 dump /out/ep04_choice.png
+0.10 click 320 212
+0.30 assert_state Normal
+0.10 dump /out/ep04_after_choice.png
+0.10 quit

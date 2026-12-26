@@ -1,0 +1,171 @@
+{
+  "episode": "ep05",
+  "dataDir": "HigurashiEp05_Data",
+  "titleEn": "Higurashi Ch.5 Meakashi",
+  "titleJp": "ひぐらしのなく頃に 目明し編",
+  "titleExtrasBlock": "ViewTipsDisplay",
+  "tips": [
+    {
+      "id": 1,
+      "script": "_meak_tips_01",
+      "unlockChapter": 0,
+      "title": "The Notebook's Beginning",
+      "titleJp": "考察メモ冒頭"
+    },
+    {
+      "id": 2,
+      "script": "_meak_tips_02",
+      "unlockChapter": 0,
+      "title": "A Smudged Diary",
+      "titleJp": "にじんだ日記"
+    },
+    {
+      "id": 3,
+      "script": "_meak_tips_03",
+      "unlockChapter": 0,
+      "title": "A Crumpled Diary",
+      "titleJp": "くしゃくしゃの日記"
+    },
+    {
+      "id": 4,
+      "script": "_meak_tips_04",
+      "unlockChapter": 0,
+      "title": "Notebook Page 21",
+      "titleJp": "ノート２１ページ"
+    },
+    {
+      "id": 5,
+      "script": "_meak_tips_05",
+      "unlockChapter": 0,
+      "title": "Notebook Page 24",
+      "titleJp": "ノート２４ページ"
+    },
+    {
+      "id": 6,
+      "script": "_meak_tips_06",
+      "unlockChapter": 0,
+      "title": "A Torn Diary",
+      "titleJp": "粉々の日記"
+    },
+    {
+      "id": 7,
+      "script": "_meak_tips_07",
+      "unlockChapter": 0,
+      "title": "Notebook Page 29",
+      "titleJp": "ノート２９ページ"
+    },
+    {
+      "id": 8,
+      "script": "_meak_tips_08",
+      "unlockChapter": 0,
+      "title": "Notebook Page 34",
+      "titleJp": "ノートの３４ページ"
+    },
+    {
+      "id": 9,
+      "script": "_meak_tips_09",
+      "unlockChapter": 0,
+      "title": "Notebook Page 42",
+      "titleJp": "ノートの４２ページ"
+    },
+    {
+      "id": 10,
+      "script": "_meak_tips_10",
+      "unlockChapter": 0,
+      "title": "Notebook Page 50",
+      "titleJp": "ノートの５０ページ"
+    },
+    {
+      "id": 11,
+      "script": "_meak_tips_11",
+      "unlockChapter": 0,
+      "title": "Notebook Page 64",
+      "titleJp": "ノートの６４ページ"
+    },
+    {
+      "id": 12,
+      "script": "_meak_tips_12",
+      "unlockChapter": 0,
+      "title": "Notebook Page 85",
+      "titleJp": "ノートの８５ページ"
+    },
+    {
+      "id": 13,
+      "script": "_meak_tips_13",
+      "unlockChapter": 0,
+      "title": "Notebook Page 172",
+      "titleJp": "ノートの１７２ページ"
+    },
+    {
+      "id": 14,
+      "script": "_meak_tips_14",
+      "unlockChapter": 0,
+      "title": "Notebook Page 173",
+      "titleJp": "ノートの１７３ページ"
+    },
+    {
+      "id": 15,
+      "script": "_meak_tips_15",
+      "unlockChapter": 0,
+      "title": "Notebook Page 179",
+      "titleJp": "ノートの１７９ページ"
+    },
+    {
+      "id": 16,
+      "script": "_meak_tips_16",
+      "unlockChapter": 0,
+      "title": "Notebook Page 183",
+      "titleJp": "ノートの１８３ページ"
+    },
+    {
+      "id": 17,
+      "script": "_meak_tips_17",
+      "unlockChapter": 0,
+      "title": "Notebook Page 185",
+      "titleJp": "ノートの１８５ページ"
+    },
+    {
+      "id": 18,
+      "script": "_meak_tips_18",
+      "unlockChapter": 0,
+      "title": "Notebook Page 188",
+      "titleJp": "ノートの１８８ページ"
+    },
+    {
+      "id": 19,
+      "script": "_meak_tips_19",
+      "unlockChapter": 0,
+      "title": "Notebook Page 195",
+      "titleJp": "ノートの１９５ページ"
+    },
+    {
+      "id": 20,
+      "script": "_meak_tips_20",
+      "unlockChapter": 0,
+      "title": "Notebook Page 196",
+      "titleJp": "ノートの１９６ページ"
+    },
+    {
+      "id": 21,
+      "script": "_meak_tips_21",
+      "unlockChapter": 0,
+      "title": "Notebook Page 199",
+      "titleJp": "ノートの１９９ページ"
+    },
+    {
+      "id": 22,
+      "script": "_meak_tips_22",
+      "unlockChapter": 0,
+      "title": "A Happy Diary",
+      "titleJp": "幸せのノート"
+    },
+    {
+      "id": 23,
+      "script": "_meak_tips_23",
+      "unlockChapter": 0,
+      "title": "Disowned",
+      "titleJp": "チャンバラで勘当"
+    }
+  ],
+  "dayFlag": "GMeakashiDay"
+}

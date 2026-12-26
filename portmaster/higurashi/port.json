@@ -1,0 +1,35 @@
+{
+  "version": 3,
+  "name": "higurashi.zip",
+  "items": [
+    "Higurashi Ch.1 - Onikakushi.sh",
+    "Higurashi Ch.2 - Watanagashi.sh",
+    "Higurashi Ch.3 - Tatarigoroshi.sh",
+    "Higurashi Ch.4 - Himatsubushi.sh",
+    "Higurashi Ch.5 - Meakashi.sh",
+    "Higurashi Ch.6 - Tsumihoroboshi.sh",
+    "Higurashi Ch.7 - Minagoroshi.sh",
+    "Higurashi Ch.8 - Matsuribayashi.sh",
+    "Higurashi Ch.9 - Rei.sh",
+    "Higurashi Ch.10 - Hou+.sh",
+    "higurashi"
+  ],
+  "items_opt": [],
+  "attr": {
+    "title": "Higurashi When They Cry (Native)",
+    "porter": "ruslan",
+    "desc": "Native ARM64 C++20/SDL2/GLES2 runtime for Higurashi When They Cry Hou (Ch.1-8, Rei, Hou+) without Box64 or Unity. Individual launcher per chapter, R36S Arch-R ready, mouse/virtual-stick cursor, gamepad navigation, English/Japanese fonts, Modern/Original art toggle, and 07th-Mod Update/ overrides.",
+    "inst": "Copy your HigurashiEpXX_Data folders from GOG/Steam into ports/higurashi/gamedata/ and launch the corresponding chapter script.",
+    "genres": [
+      "visual novel"
+    ],
+    "image": null,
+    "rtr": false,
+    "exp": false,
+    "runtime": null,
+    "reqs": [],
+    "arch": [
+      "aarch64"
+    ]
+  }
+}

@@ -1,0 +1,143 @@
+{
+  "episode": "ep03",
+  "dataDir": "HigurashiEp03_Data",
+  "titleEn": "Higurashi Ch.3 Tatarigoroshi",
+  "titleJp": "ひぐらしのなく頃に 祟殺し編",
+  "titleExtrasBlock": "ViewTipsDisplay",
+  "tips": [
+    {
+      "id": 45,
+      "script": "tata_tips_01",
+      "unlockChapter": 1,
+      "title": "Satoko's Trap Course (Elementary)",
+      "titleJp": "沙都子のトラップ講座（初級）"
+    },
+    {
+      "id": 46,
+      "script": "tata_tips_02",
+      "unlockChapter": 2,
+      "title": "Satoko's Trap Course (Intermediate)",
+      "titleJp": "沙都子のトラップ講座（中級）"
+    },
+    {
+      "id": 47,
+      "script": "tata_tips_03",
+      "unlockChapter": 3,
+      "title": "Satoko's Trap Course (Advanced)",
+      "titleJp": "沙都子のトラップ講座（上級）"
+    },
+    {
+      "id": 48,
+      "script": "tata_tips_04",
+      "unlockChapter": 4,
+      "title": "The Slacking Manager",
+      "titleJp": "サボりマネージャー"
+    },
+    {
+      "id": 49,
+      "script": "tata_tips_05",
+      "unlockChapter": 4,
+      "title": "Copy of the Preliminary Autopsy",
+      "titleJp": "検死初見コピー"
+    },
+    {
+      "id": 50,
+      "script": "tata_tips_06",
+      "unlockChapter": 4,
+      "title": "East Round Three",
+      "titleJp": "東三局"
+    },
+    {
+      "id": 51,
+      "script": "tata_tips_07",
+      "unlockChapter": 5,
+      "title": "Research Notes",
+      "titleJp": "研究ノート"
+    },
+    {
+      "id": 52,
+      "script": "tata_tips_08",
+      "unlockChapter": 5,
+      "title": "Ooishi's Post Memo",
+      "titleJp": "大石席のメモ"
+    },
+    {
+      "id": 53,
+      "script": "tata_tips_09",
+      "unlockChapter": 6,
+      "title": "Case 31",
+      "titleJp": "事例３１"
+    },
+    {
+      "id": 54,
+      "script": "tata_tips_10",
+      "unlockChapter": 8,
+      "title": "Article",
+      "titleJp": "条文"
+    },
+    {
+      "id": 55,
+      "script": "tata_tips_11",
+      "unlockChapter": 8,
+      "title": "Statistics from the Ministry of Health and Welfare",
+      "titleJp": "厚生省統計"
+    },
+    {
+      "id": 56,
+      "script": "tata_tips_12",
+      "unlockChapter": 11,
+      "title": "Emergency",
+      "titleJp": "緊急"
+    },
+    {
+      "id": 57,
+      "script": "tata_tips_13",
+      "unlockChapter": 11,
+      "title": "D2-3 Number 44",
+      "titleJp": "エ２−３第４４号"
+    },
+    {
+      "id": 58,
+      "script": "tata_tips_14",
+      "unlockChapter": 13,
+      "title": "For the attention of those on the housewife slaughter incident case",
+      "titleJp": "主婦撲殺事件担当課御中"
+    },
+    {
+      "id": 59,
+      "script": "tata_tips_15",
+      "unlockChapter": 16,
+      "title": "Fire from Hell",
+      "titleJp": "地獄の業火"
+    },
+    {
+      "id": 60,
+      "script": "tata_tips_16",
+      "unlockChapter": 16,
+      "title": "Victim of the Fifth Year",
+      "titleJp": "５年目の犠牲者"
+    },
+    {
+      "id": 61,
+      "script": "tata_tips_17",
+      "unlockChapter": 17,
+      "title": "Inquiry Request",
+      "titleJp": "照会要請"
+    },
+    {
+      "id": 62,
+      "script": "tata_tips_18",
+      "unlockChapter": 17,
+      "title": "Record of Malice",
+      "titleJp": "恨み帳？"
+    },
+    {
+      "id": 63,
+      "script": "tata_tips_19",
+      "unlockChapter": 19,
+      "title": "Research Notes",
+      "titleJp": "研究ノート"
+    }
+  ],
+  "dayFlag": "GTatarigoroshiDay"
+}

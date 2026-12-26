@@ -1,0 +1,84 @@
+<?xml version="1.0" encoding="utf-8"?>
+<gameList>
+  <game>
+    <path>./Higurashi Ch.1 - Onikakushi.sh</path>
+    <name>Higurashi When They Cry Ch.1 - Onikakushi</name>
+    <desc>Native ARM64 PortMaster runtime (higu-native) for Higurashi When They Cry Hou. Chapter 1: Onikakushi-hen.</desc>
+    <developer>07th Expansion</developer>
+    <publisher>MangaGamer</publisher>
+    <genre>Visual Novel, Mystery, Horror</genre>
+    <releasedate>20150515T000000</releasedate>
+  </game>
+  <game>
+    <path>./Higurashi Ch.2 - Watanagashi.sh</path>
+    <name>Higurashi When They Cry Ch.2 - Watanagashi</name>
+    <desc>Chapter 2: Watanagashi-hen.</desc>
+    <developer>07th Expansion</developer>
+    <publisher>MangaGamer</publisher>
+    <genre>Visual Novel, Mystery, Horror</genre>
+  </game>
+  <game>
+    <path>./Higurashi Ch.3 - Tatarigoroshi.sh</path>
+    <name>Higurashi When They Cry Ch.3 - Tatarigoroshi</name>
+    <desc>Chapter 3: Tatarigoroshi-hen.</desc>
+    <developer>07th Expansion</developer>
+    <publisher>MangaGamer</publisher>
+    <genre>Visual Novel, Mystery, Horror</genre>
+  </game>
+  <game>
+    <path>./Higurashi Ch.4 - Himatsubushi.sh</path>
+    <name>Higurashi When They Cry Ch.4 - Himatsubushi</name>
+    <desc>Chapter 4: Himatsubushi-hen.</desc>
+    <developer>07th Expansion</developer>
+    <publisher>MangaGamer</publisher>
+    <genre>Visual Novel, Mystery, Horror</genre>
+  </game>
+  <game>
+    <path>./Higurashi Ch.5 - Meakashi.sh</path>
+    <name>Higurashi When They Cry Ch.5 - Meakashi</name>
+    <desc>Chapter 5: Meakashi-hen.</desc>
+    <developer>07th Expansion</developer>
+    <publisher>MangaGamer</publisher>
+    <genre>Visual Novel, Mystery, Horror</genre>
+  </game>
+  <game>
+    <path>./Higurashi Ch.6 - Tsumihoroboshi.sh</path>
+    <name>Higurashi When They Cry Ch.6 - Tsumihoroboshi</name>
+    <desc>Chapter 6: Tsumihoroboshi-hen.</desc>
+    <developer>07th Expansion</developer>
+    <publisher>MangaGamer</publisher>
+    <genre>Visual Novel, Mystery, Horror</genre>
+  </game>
+  <game>
+    <path>./Higurashi Ch.7 - Minagoroshi.sh</path>
+    <name>Higurashi When They Cry Ch.7 - Minagoroshi</name>
+    <desc>Chapter 7: Minagoroshi-hen.</desc>
+    <developer>07th Expansion</developer>
+    <publisher>MangaGamer</publisher>
+    <genre>Visual Novel, Mystery, Horror</genre>
+  </game>
+  <game>
+    <path>./Higurashi Ch.8 - Matsuribayashi.sh</path>
+    <name>Higurashi When They Cry Ch.8 - Matsuribayashi</name>
+    <desc>Chapter 8: Matsuribayashi-hen.</desc>
+    <developer>07th Expansion</developer>
+    <publisher>MangaGamer</publisher>
+    <genre>Visual Novel, Mystery, Horror</genre>
+  </game>
+  <game>
+    <path>./Higurashi Ch.9 - Rei.sh</path>
+    <name>Higurashi When They Cry Ch.9 - Rei</name>
+    <desc>Chapter 9: Higurashi Rei (Saikoroshi, Hirukowashi, Batsukoishi).</desc>
+    <developer>07th Expansion</developer>
+    <publisher>MangaGamer</publisher>
+    <genre>Visual Novel, Mystery, Horror</genre>
+  </game>
+  <game>
+    <path>./Higurashi Ch.10 - Hou+.sh</path>
+    <name>Higurashi When They Cry Ch.10 - Hou+</name>
+    <desc>Chapter 10: Higurashi Hou+ (Outbreak, Kamikashimashi, Hinamizawa Bus Stop, Mehagashi).</desc>
+    <developer>07th Expansion</developer>
+    <publisher>MangaGamer</publisher>
+    <genre>Visual Novel, Mystery, Horror</genre>
+  </game>
+</gameList>

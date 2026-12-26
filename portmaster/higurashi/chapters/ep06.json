@@ -1,0 +1,108 @@
+{
+  "episode": "ep06",
+  "dataDir": "HigurashiEp06_Data",
+  "titleEn": "Higurashi Ch.6 Tsumihoroboshi",
+  "titleJp": "ひぐらしのなく頃に 罪滅し編",
+  "titleExtrasBlock": "ViewTipsDisplay",
+  "tips": [
+    {
+      "id": 24,
+      "script": "_tsum_tips_001",
+      "unlockChapter": 0,
+      "title": "A Beautiful Day",
+      "titleJp": "■いいお天気"
+    },
+    {
+      "id": 25,
+      "script": "_tsum_tips_002",
+      "unlockChapter": 0,
+      "title": "Business Card",
+      "titleJp": "■名刺"
+    },
+    {
+      "id": 26,
+      "script": "_tsum_tips_003",
+      "unlockChapter": 0,
+      "title": "My Summer Picture Diary",
+      "titleJp": "■夏休みの絵日記"
+    },
+    {
+      "id": 27,
+      "script": "_tsum_tips_004",
+      "unlockChapter": 0,
+      "title": "Rainy Days Are On Their Way",
+      "titleJp": "■雨雲の予感"
+    },
+    {
+      "id": 28,
+      "script": "_tsum_tips_005",
+      "unlockChapter": 0,
+      "title": "Property Estimate",
+      "titleJp": "■お見積書"
+    },
+    {
+      "id": 29,
+      "script": "_tsum_tips_006",
+      "unlockChapter": 0,
+      "title": "My Very Favorite Wine",
+      "titleJp": "■お気に入りのワイン"
+    },
+    {
+      "id": 30,
+      "script": "_tsum_tips_007",
+      "unlockChapter": 0,
+      "title": "Notice from the Forestry Service",
+      "titleJp": "■営林署便り"
+    },
+    {
+      "id": 31,
+      "script": "_tsum_tips_008",
+      "unlockChapter": 0,
+      "title": "Lunch Takeout List",
+      "titleJp": "■昼の出前リスト"
+    },
+    {
+      "id": 32,
+      "script": "_tsum_tips_009",
+      "unlockChapter": 0,
+      "title": "Lunch Takeout List 2",
+      "titleJp": "■昼の出前リスト２"
+    },
+    {
+      "id": 33,
+      "script": "_tsum_tips_010",
+      "unlockChapter": 0,
+      "title": "Lunch Takeout List 3",
+      "titleJp": "■昼の出前リスト３"
+    },
+    {
+      "id": 34,
+      "script": "_tsum_tips_011",
+      "unlockChapter": 0,
+      "title": "The Others",
+      "titleJp": "■やつら"
+    },
+    {
+      "id": 35,
+      "script": "_tsum_tips_012",
+      "unlockChapter": 0,
+      "title": "Our Reason to Move to Hinamizawa",
+      "titleJp": "■雛見沢だった訳"
+    },
+    {
+      "id": 36,
+      "script": "_tsum_tips_013",
+      "unlockChapter": 0,
+      "title": "Last Night",
+      "titleJp": "■前夜"
+    },
+    {
+      "id": 37,
+      "script": "_tsum_tips_014",
+      "unlockChapter": 0,
+      "title": "The Demon's Script",
+      "titleJp": "■悪魔の脚本"
+    }
+  ],
+  "dayFlag": "GTsumihoroboshiDay"
+}

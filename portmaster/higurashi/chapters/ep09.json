@@ -1,0 +1,17 @@
+{
+  "episode": "ep09",
+  "dataDir": "HigurashiEp09_Data",
+  "titleEn": "Higurashi Hou - Rei",
+  "titleJp": "ひぐらしのなく頃に 礼",
+  "titleExtrasBlock": "ViewTipsDisplay",
+  "tips": [
+    {
+      "id": 51,
+      "script": "_mats_tips_01",
+      "unlockChapter": 0,
+      "title": "The forbidden treasure: Onigari-no-ryuou",
+      "titleJp": "禁宝「鬼狩柳桜」"
+    }
+  ],
+  "dayFlag": "GReiDay"
+}
